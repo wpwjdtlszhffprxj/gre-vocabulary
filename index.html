@@ -12,6 +12,25 @@
 .view-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}.view-switch{display:flex;gap:3px;background:#eee7e3;padding:4px;border-radius:12px}.view-switch button{border:0;border-radius:8px;background:transparent;color:var(--muted);padding:8px 14px;font-weight:650;white-space:nowrap}.view-switch button[aria-pressed=true]{background:var(--paper);color:var(--accent);box-shadow:0 1px 5px #50372d18}.card-panel{margin-bottom:19px;padding:22px}.card-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}.card-top label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:5px}.card-counter{font-size:13px;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:650;padding-bottom:10px;white-space:nowrap}.card-progress{margin:14px 0 16px}.flashcard{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:13px;position:relative;width:100%;min-height:285px;padding:37px 22px 44px;border:1px solid #e0d3cd;border-radius:19px;background:linear-gradient(145deg,#fffdfb,#f9f4ef);color:var(--ink);box-shadow:0 3px 12px #4b303008;text-align:center;touch-action:pan-y;cursor:pointer;transition:background .18s,border-color .18s}.flashcard.is-flipped{background:#f8e9ec;border-color:#d5adb6}.flashcard .card-word{font:700 clamp(31px,6vw,47px)/1.2 Georgia,serif;color:var(--accent);overflow-wrap:anywhere}.flashcard .card-phrase{font:600 clamp(20px,4vw,25px)/1.35 Georgia,serif;color:#54403c;overflow-wrap:anywhere}.flashcard .card-meaning{font-size:clamp(16px,3vw,20px);font-weight:600;line-height:1.65;max-width:560px;word-break:keep-all;overflow-wrap:anywhere}.flashcard.is-flipped .card-word{font-size:clamp(23px,5vw,32px)}.flashcard.is-flipped .card-phrase{font-size:19px}.card-hint{position:absolute;bottom:14px;left:0;right:0;color:var(--muted);font-size:12px;font-weight:500}.card-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px}.card-nav button{min-width:105px;min-height:44px}.card-nav .small{text-align:center}.card-tip{margin:12px 0 0;text-align:center;font-size:12px;color:var(--muted)}.flashcard.is-flipped .card-meaning{animation:cardReveal .2s ease-out}@keyframes cardReveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.view-controls{margin-bottom:12px}.view-switch{width:100%}.view-switch button{flex:1;padding:9px 13px}.card-panel{padding:15px}.flashcard{min-height:258px;padding:30px 16px 42px}.card-nav{gap:8px}.card-nav button{min-width:87px;padding:9px 10px}.card-tip{font-size:11px}}@media(prefers-reduced-motion:reduce){.flashcard.is-flipped .card-meaning{animation:none}}
 
+
+.marked-word{border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .12em}
+.marked-word[data-mark="yellow"]{background:linear-gradient(transparent 26%,#f6dc84 26%,#f6dc84 93%,transparent 93%)}
+.marked-word[data-mark="pink"]{background:linear-gradient(transparent 26%,#efb7ca 26%,#efb7ca 93%,transparent 93%)}
+.marked-word[data-mark="green"]{background:linear-gradient(transparent 26%,#bddfbb 26%,#bddfbb 93%,transparent 93%)}
+.annotation-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:11px 0 0;border-top:1px solid var(--line)}
+.highlight-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.highlight-controls .small{margin-right:2px}
+.mark-swatch{width:31px;height:31px;border:1px solid #a18d8566;border-radius:50%;background:var(--paper);display:inline-grid;place-items:center;padding:0;color:#644a47;font-weight:700;line-height:1}
+.mark-swatch[data-color="yellow"]{background:#f6dc84}.mark-swatch[data-color="pink"]{background:#efb7ca}.mark-swatch[data-color="green"]{background:#bddfbb}.mark-swatch[data-color="none"]{background:var(--paper);font-size:17px}
+.mark-swatch[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:2px}
+.note-toggle{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 10px;font-size:13px;color:var(--accent);font-weight:650;white-space:nowrap}
+.note-toggle[aria-expanded="true"]{background:var(--accent-soft);border-color:#d5adb6}
+.note-editor{margin-top:10px}.note-editor[hidden],.annotation-row[hidden]{display:none}
+.note-editor label{font-size:12px;color:var(--muted);font-weight:650;display:block;margin-bottom:5px}.note-input{width:100%;resize:vertical;min-height:90px;max-height:280px;border:1px solid var(--line);border-radius:9px;background:#fffdfb;padding:11px 12px;color:var(--ink);line-height:1.5;font:inherit}.note-status{color:var(--muted);font-size:11px;margin-top:3px;text-align:right}
+.table-annotation-toggle{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:600;padding:3px 0;margin-top:4px;text-align:left}.table-annotation-toggle.has-annotation{color:var(--accent)}.table-annotation-toggle:hover{color:var(--accent);text-decoration:underline}
+.annotation-row>td{background:#faf4f1;padding:10px 16px 13px!important}.annotation-row .annotation-toolbar{margin-top:0;border-top:0;padding-top:0}.annotation-row .note-editor{margin-top:8px}
+.note-preview{margin-top:4px;font-size:11px;color:#78616b;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.note-preview:empty{display:none}
+@media(max-width:760px){.annotation-toolbar{gap:9px}.mark-swatch{width:34px;height:34px}.note-toggle{padding:8px}.card-panel .annotation-toolbar{margin-top:12px}.annotation-row>td{padding:9px!important}}
+
 </style>
 </head>
 <body>
@@ -24,14 +43,44 @@
 const data=window.GRE_DATA||[],totalDays=50,sourceCount=3034,readyDays=[...new Set(data.map(x=>x.day))],allDays=Array.from({length:totalDays},(_,i)=>i+1);
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
 const load=()=>{try{return JSON.parse(localStorage.getItem('gre-lexicon-v1'))||{}}catch{return {}}};
-let state=load();state.days=state.days||{};state.wrong=state.wrong||{};state.last=state.last||{};state.cardPositions=state.cardPositions||{};state.view=state.view==='table'?'table':'cards';let day=readyDays.includes(state.day)?state.day:1,session=null,setupMode='mixed',count=20;
+let state=load();state.days=state.days||{};state.wrong=state.wrong||{};state.last=state.last||{};state.cardPositions=state.cardPositions||{};state.annotations=state.annotations||{};state.view=state.view==='table'?'table':'cards';let day=readyDays.includes(state.day)?state.day:1,session=null,setupMode='mixed',count=20;
 const save=()=>{try{state.day=day;localStorage.setItem('gre-lexicon-v1',JSON.stringify(state));$('#saved-label').textContent='기기 내 학습 기록'}catch{$('#saved-label').textContent='학습 기록 저장 불가'}};
 const dayWords=()=>data.filter(x=>x.day===day),wrongWords=()=>dayWords().filter(x=>state.wrong[x.id]);
 function nav(){let completed=readyDays.filter(d=>state.days[d]?.completed).length;$('#courseProgress').textContent=completed+'일 완료 · '+readyDays.length+'일 학습 가능';$('#courseBar').style.width=completed/50*100+'%';$('#days').innerHTML=allDays.map(n=>'<button class="day '+(n===day?'active ': '')+(readyDays.includes(n)?'ready ':'locked ')+(state.days[n]?.completed?'done':'')+'" data-day="'+n+'" '+(!readyDays.includes(n)?'disabled title="콘텐츠 준비 중"':'')+' aria-label="'+n+'일차">'+n+'</button>').join('');$('#days').querySelectorAll('button:not(:disabled)').forEach(b=>b.onclick=()=>selectDay(+b.dataset.day));}
 function mobile(){return '<div class="mobile-days"><select class="field" id="daySelect" aria-label="일차 선택">'+allDays.map(d=>'<option value="'+d+'" '+(d===day?'selected ':'')+(!readyDays.includes(d)?'disabled':'')+'>Day '+String(d).padStart(2,'0')+(state.days[d]?.completed?' · 완료':'')+(!readyDays.includes(d)?' · 준비 중':'')+'</option>').join('')+'</select><span class="small">'+readyDays.length+'/50일 준비</span></div>'}
 function bindMobile(){const x=$('#daySelect');if(x)x.onchange=()=>selectDay(+x.value)}
 function selectDay(n){if(session&&!session.finished&&!confirm('진행 중인 문제를 종료하고 이동하시겠습니까?'))return;day=n;session=null;save();study();window.scrollTo(0,0)}
-function table(words){const groups=[...new Set(words.map(w=>w.group))];return '<div class="panel study">'+groups.map(g=>'<div class="group-title">'+esc(g)+'</div><table><thead><tr><th style="width:25%">단어</th><th style="width:34%">대표 표현</th><th>뜻 · 뉘앙스</th></tr></thead><tbody>'+words.filter(w=>w.group===g).map(w=>'<tr><td class="word">'+esc(w.word)+'</td><td class="phrase">'+esc(w.phrase)+'</td><td class="mean">'+esc(w.meaning)+'</td></tr>').join('')+'</tbody></table>').join('')+'</div>'}
+
+const markColors={yellow:'노란색',pink:'분홍색',green:'초록색',none:'표시 지우기'};
+function annotation(id){const a=state.annotations[id];return {highlight:a&&['yellow','pink','green'].includes(a.highlight)?a.highlight:'none',note:a&&typeof a.note==='string'?a.note:''}}
+function annotationLabel(id){const a=annotation(id);return a.note.trim()?(a.highlight!=='none'?'표시 · 주석 있음':'주석 있음'):(a.highlight!=='none'?'표시 있음':'표시 · 주석')}
+function marked(w,content,cls=''){return '<span class="marked-word '+cls+'" data-highlight-word="'+esc(w.id)+'" data-mark="'+annotation(w.id).highlight+'">'+esc(content)+'</span>'}
+function annotationPanel(w,tableMode=false){
+ const a=annotation(w.id),hasNote=Boolean(a.note.trim());
+ return '<div class="word-annotation" data-annotation-word="'+esc(w.id)+'"><div class="annotation-toolbar"><div class="highlight-controls" role="group" aria-label="'+esc(w.word)+' 형광펜"><span class="small">형광펜</span>'+Object.entries(markColors).map(([color,label])=>'<button type="button" class="mark-swatch" data-color="'+color+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+(a.highlight===color)+'">'+(color==='none'?'×':(a.highlight===color?'✓':''))+'</button>').join('')+'</div><button type="button" class="note-toggle" aria-expanded="'+tableMode+'">'+(hasNote?'주석 있음':'주석 달기')+'</button></div><div class="note-editor" '+(!tableMode?'hidden':'')+'><label>개인 주석</label><textarea class="note-input" aria-label="'+esc(w.word)+' 개인 주석" placeholder="나만의 뜻, 용례 또는 기억법을 기록하세요…" maxlength="4000" rows="3">'+esc(a.note)+'</textarea><div class="note-status">기기에 자동 저장</div></div></div>';
+}
+function syncAnnotation(id){
+ const a=annotation(id);
+ document.querySelectorAll('[data-highlight-word]').forEach(el=>{if(el.dataset.highlightWord===id)el.dataset.mark=a.highlight});
+ document.querySelectorAll('[data-note-preview]').forEach(el=>{if(el.dataset.notePreview===id)el.textContent=a.note});
+ document.querySelectorAll('[data-edit-annotation]').forEach(el=>{if(el.dataset.editAnnotation===id){el.textContent=annotationLabel(id);el.classList.toggle('has-annotation',a.highlight!=='none'||Boolean(a.note.trim()))}});
+}
+function bindAnnotationPanel(panel,id){
+ if(!panel)return;
+ const marks=panel.querySelectorAll('.mark-swatch'),noteToggle=panel.querySelector('.note-toggle'),editor=panel.querySelector('.note-editor'),input=panel.querySelector('.note-input'),status=panel.querySelector('.note-status');
+ marks.forEach(b=>b.onclick=()=>{const a=annotation(id);a.highlight=b.dataset.color;state.annotations[id]=a;save();syncAnnotation(id);marks.forEach(m=>{let on=m.dataset.color===a.highlight;m.setAttribute('aria-pressed',String(on));m.textContent=m.dataset.color==='none'?'×':on?'✓':''})});
+ noteToggle.onclick=()=>{editor.hidden=!editor.hidden;noteToggle.setAttribute('aria-expanded',String(!editor.hidden));if(!editor.hidden)input.focus()};
+ input.oninput=()=>{const a=annotation(id);a.note=input.value;state.annotations[id]=a;save();syncAnnotation(id);noteToggle.textContent=a.note.trim()?'주석 있음':'주석 달기';status.textContent='저장됨'};
+}
+function bindTableAnnotations(view){
+ view.querySelectorAll('[data-edit-annotation]').forEach(b=>{
+  const row=b.closest('tr').nextElementSibling,id=b.dataset.editAnnotation;
+  bindAnnotationPanel(row.querySelector('.word-annotation'),id);
+  b.onclick=()=>{row.hidden=!row.hidden;b.setAttribute('aria-expanded',String(!row.hidden))};
+ });
+}
+
+function table(words){const groups=[...new Set(words.map(w=>w.group))];return '<div class="panel study">'+groups.map(g=>'<div class="group-title">'+esc(g)+'</div><table><thead><tr><th style="width:25%">단어</th><th style="width:34%">대표 표현</th><th>뜻 · 뉘앙스</th></tr></thead><tbody>'+words.filter(w=>w.group===g).map(w=>'<tr><td class="word">'+marked(w,w.word)+'<br><button type="button" class="table-annotation-toggle '+(annotation(w.id).highlight!=='none'||annotation(w.id).note.trim()?'has-annotation':'')+'" data-edit-annotation="'+esc(w.id)+'" aria-expanded="false">'+annotationLabel(w.id)+'</button></td><td class="phrase">'+marked(w,w.phrase)+'</td><td class="mean">'+esc(w.meaning)+'<div class="note-preview" data-note-preview="'+esc(w.id)+'">'+esc(annotation(w.id).note)+'</div></td></tr><tr class="annotation-row" hidden><td colspan="3">'+annotationPanel(w,true)+'</td></tr>').join('')+'</tbody></table>').join('')+'</div>'}
 
 function studyView(words){
  const cards=state.view==='cards';
@@ -39,7 +88,7 @@ function studyView(words){
 }
 function cardPanel(words){
  const groups=[...new Set(words.map(w=>w.group))],raw=state.cardPositions[day]||{},g=groups.includes(raw.group)?raw.group:groups[0];
- return '<section class="panel card-panel" aria-label="카테고리별 단어 카드"><div class="card-top"><div><label for="cardGroup">카테고리</label><select class="field" id="cardGroup">'+groups.map(x=>'<option value="'+esc(x)+'" '+(x===g?'selected':'')+'>'+esc(x)+' · '+words.filter(w=>w.group===x).length+'개</option>').join('')+'</select></div><div class="card-counter" id="cardCounter" aria-live="polite"></div></div><div class="bar card-progress" aria-hidden="true"><span id="cardProgress"></span></div><button type="button" id="flashcard" class="flashcard" aria-pressed="false" aria-label="단어 카드 뒤집기"></button><div class="card-nav"><button class="ghost" id="cardPrev" type="button">← 이전</button><span class="small" id="cardSection"></span><button class="ghost" id="cardNext" type="button">다음 →</button></div><p class="card-tip">카드를 탭하면 뜻을 볼 수 있고, 좌우로 밀면 다음 또는 이전 카드로 이동합니다.</p></section>';
+ return '<section class="panel card-panel" aria-label="카테고리별 단어 카드"><div class="card-top"><div><label for="cardGroup">카테고리</label><select class="field" id="cardGroup">'+groups.map(x=>'<option value="'+esc(x)+'" '+(x===g?'selected':'')+'>'+esc(x)+' · '+words.filter(w=>w.group===x).length+'개</option>').join('')+'</select></div><div class="card-counter" id="cardCounter" aria-live="polite"></div></div><div class="bar card-progress" aria-hidden="true"><span id="cardProgress"></span></div><button type="button" id="flashcard" class="flashcard" aria-pressed="false" aria-label="단어 카드 뒤집기"></button><div class="card-nav"><button class="ghost" id="cardPrev" type="button">← 이전</button><span class="small" id="cardSection"></span><button class="ghost" id="cardNext" type="button">다음 →</button></div><p class="card-tip">카드를 탭하면 뜻을 볼 수 있고, 좌우로 밀면 다음 또는 이전 카드로 이동합니다.</p><div id="cardAnnotations"></div></section>';
 }
 function bindStudyView(words){
  const view=$('#vocabView');
@@ -49,11 +98,11 @@ function bindStudyView(words){
   $('#viewCards').setAttribute('aria-pressed',String(mode==='cards'));
   $('#viewTable').setAttribute('aria-pressed',String(mode==='table'));
   view.innerHTML=mode==='cards'?cardPanel(words):table(words);
-  if(mode==='cards')bindCards(words);
+  if(mode==='cards')bindCards(words);else bindTableAnnotations(view);
  }
  $('#viewCards').onclick=()=>change('cards');
  $('#viewTable').onclick=()=>change('table');
- if(state.view==='cards')bindCards(words);
+ if(state.view==='cards')bindCards(words);else bindTableAnnotations(view);
 }
 function bindCards(words){
  const groups=[...new Set(words.map(w=>w.group))];
@@ -70,11 +119,13 @@ function bindCards(words){
   face.classList.toggle('is-flipped',flipped);
   face.setAttribute('aria-pressed',String(flipped));
   face.setAttribute('aria-label',w.word+' · '+(flipped?'뜻 숨기기':'뜻 보기'));
-  face.innerHTML='<span class="card-word">'+esc(w.word)+'</span><span class="card-phrase">'+esc(w.phrase)+'</span>'+(flipped?'<span class="card-meaning" aria-live="polite">'+esc(w.meaning)+'</span>':'')+'<span class="card-hint">'+(flipped?'탭하여 앞면 보기':'탭하여 뜻 보기')+'</span>';
+  face.innerHTML='<span class="card-word">'+marked(w,w.word)+'</span><span class="card-phrase">'+marked(w,w.phrase)+'</span>'+(flipped?'<span class="card-meaning" aria-live="polite">'+esc(w.meaning)+'</span>':'')+'<span class="card-hint">'+(flipped?'탭하여 앞면 보기':'탭하여 뜻 보기')+'</span>';
   prev.disabled=gi===0&&idx===0;next.disabled=gi===groups.length-1&&idx===deck.length-1;
   prev.textContent=idx===0&&gi>0?'← 이전 그룹':'← 이전';
   next.textContent=idx===deck.length-1&&gi<groups.length-1?'다음 그룹 →':'다음 →';
   if(remember){state.cardPositions[day]={group:groups[gi],index:idx};save()}
+  const annotations=$('#cardAnnotations');
+  if(annotations.dataset.word!==w.id){annotations.dataset.word=w.id;annotations.innerHTML=annotationPanel(w);bindAnnotationPanel(annotations.querySelector('.word-annotation'),w.id)}
  }
  function go(delta){
   const deck=groupWords();
