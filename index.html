@@ -32,6 +32,7 @@
 .note-preview{margin-top:4px;font-size:11px;color:#78616b;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.note-preview:empty{display:none}.study .note-preview{display:block;overflow:visible;-webkit-line-clamp:unset}.study .note-preview:empty{display:none}
 @media(max-width:760px){.annotation-toolbar{gap:9px}.mark-swatch{width:34px;height:34px}.note-toggle{padding:8px}.card-panel .annotation-toolbar{margin-top:12px}.annotation-row>td{padding:9px!important}}
 
+.selection-toolbar{position:fixed;z-index:50;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 16px);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;box-shadow:0 4px 20px #33202435;user-select:none}.selection-toolbar[hidden]{display:none}.selection-toolbar .highlight-controls{flex-wrap:nowrap;gap:6px}.selection-toolbar .mark-swatch{width:30px;height:30px}.selection-toolbar .note-toggle{white-space:nowrap}.note-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}.close-note{font-size:12px;padding:4px 10px}.study tr[data-annotation-id] td{user-select:text}
 </style>
 </head>
 <body>
@@ -74,17 +75,64 @@ function bindAnnotationPanel(panel,id){
  noteToggle.onclick=()=>{editor.hidden=!editor.hidden;noteToggle.setAttribute('aria-expanded',String(!editor.hidden));if(!editor.hidden)input.focus()};
  input.oninput=()=>{const a=annotation(id);a.note=input.value;state.annotations[id]=a;save();syncAnnotation(id);noteToggle.textContent=a.note.trim()?'주석 있음':'주석 달기';noteToggle.classList.toggle('has-note',Boolean(a.note.trim()));status.textContent='저장됨'};
 }
+let tableSelectionCleanup=null;
 function bindTableAnnotations(view){
- view.querySelectorAll('[data-edit-annotation]').forEach(b=>{
-  const row=b.closest('tr').nextElementSibling,id=b.dataset.editAnnotation;
-  const input=row.querySelector('.note-input'),status=row.querySelector('.note-status'),marks=b.closest('.table-tools').querySelectorAll('.mark-swatch');
-  marks.forEach(mark=>mark.onclick=()=>{const a=annotation(id);a.highlight=mark.dataset.color;state.annotations[id]=a;save();syncAnnotation(id);marks.forEach(m=>{const on=m.dataset.color===a.highlight;m.setAttribute('aria-pressed',String(on));m.textContent=m.dataset.color==='none'?'×':on?'✓':''})});
+ if(tableSelectionCleanup)tableSelectionCleanup();
+ const popup=view.querySelector('.selection-toolbar');
+ if(!popup)return;
+ const ctl=new AbortController(),opts={signal:ctl.signal};
+ let activeRow=null,timer=null,dragging=false;
+ tableSelectionCleanup=()=>{clearTimeout(timer);ctl.abort();popup.hidden=true;activeRow=null};
+ const hide=()=>{popup.hidden=true;activeRow=null};
+ const rowOf=node=>(node?.nodeType===1?node:node?.parentElement)?.closest('tr[data-annotation-id]');
+ const show=()=>{
+  if(!popup.isConnected){tableSelectionCleanup?.();return}
+  if(dragging)return;
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.toString().trim()||!sel.rangeCount){hide();return}
+  const row=rowOf(sel.anchorNode);
+  if(!row||row!==rowOf(sel.focusNode)||!view.contains(row)){hide();return}
+  const rect=sel.getRangeAt(0).getBoundingClientRect();
+  if(rect.bottom<0||rect.top>window.innerHeight){hide();return}
+  activeRow=row;
+  const word=data.find(w=>w.id===row.dataset.annotationId);
+  if(!word){hide();return}
+  popup.innerHTML=tableMarks(word)+'<button type="button" class="note-toggle '+(annotation(word.id).note.trim()?'has-note':'')+'" data-selection-note>'+annotationLabel(word.id)+'</button>';
+  popup.hidden=false;
+  const width=popup.offsetWidth,height=popup.offsetHeight;
+  const top=rect.top-height-8;
+  popup.style.left=Math.max(8,Math.min(window.innerWidth-width-8,rect.left+(rect.width-width)/2))+'px';
+  popup.style.top=Math.max(8,Math.min(window.innerHeight-height-8,top>=8?top:rect.bottom+8))+'px';
+ };
+ const schedule=()=>{clearTimeout(timer);timer=setTimeout(show,90)};
+ document.addEventListener('selectionchange',schedule,opts);
+ document.addEventListener('pointerdown',e=>{if(!popup.contains(e.target)){dragging=true;hide()}},opts);
+ document.addEventListener('pointerup',e=>{dragging=false;if(!popup.contains(e.target))schedule()},opts);
+ document.addEventListener('pointercancel',()=>{dragging=false;schedule()},opts);
+ window.addEventListener('scroll',hide,{...opts,passive:true});
+ window.addEventListener('resize',hide,opts);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()},opts);
+ popup.addEventListener('mousedown',e=>e.preventDefault(),opts);
+ popup.addEventListener('click',e=>{
+  const row=activeRow,button=e.target.closest('button');
+  if(!row||!button)return;
+  const id=row.dataset.annotationId,a=annotation(id);
+  if(button.hasAttribute('data-color')){
+   a.highlight=button.dataset.color;state.annotations[id]=a;save();syncAnnotation(id);
+   window.getSelection()?.removeAllRanges();hide();
+  }else if(button.hasAttribute('data-selection-note')){
+   const editRow=row.nextElementSibling,input=editRow.querySelector('.note-input');
+   editRow.hidden=false;window.getSelection()?.removeAllRanges();hide();input.focus();
+  }
+ },opts);
+ view.querySelectorAll('tr[data-annotation-id]').forEach(row=>{
+  const id=row.dataset.annotationId,editor=row.nextElementSibling,input=editor.querySelector('.note-input'),status=editor.querySelector('.note-status');
   input.oninput=()=>{const a=annotation(id);a.note=input.value;state.annotations[id]=a;save();syncAnnotation(id);status.textContent='저장됨'};
-  b.onclick=()=>{row.hidden=!row.hidden;b.setAttribute('aria-expanded',String(!row.hidden));if(!row.hidden)input.focus()};
+  editor.querySelector('.close-note').onclick=()=>{editor.hidden=true};
  });
 }
 
-function table(words){const groups=[...new Set(words.map(w=>w.group))];return '<div class="panel study">'+groups.map(g=>'<div class="group-title">'+esc(g)+'</div><table><thead><tr><th style="width:25%">단어</th><th style="width:34%">대표 표현</th><th>뜻 · 뉘앙스</th></tr></thead><tbody>'+words.filter(w=>w.group===g).map(w=>'<tr><td class="word">'+marked(w,w.word)+'<div class="table-tools">'+tableMarks(w)+'<button type="button" class="table-annotation-toggle '+(annotation(w.id).highlight!=='none'||annotation(w.id).note.trim()?'has-annotation':'')+(annotation(w.id).note.trim()?' has-note':'')+'" data-edit-annotation="'+esc(w.id)+'" aria-expanded="false">'+annotationLabel(w.id)+'</button></div></td><td class="phrase">'+marked(w,w.phrase)+'</td><td class="mean">'+esc(w.meaning)+'<div class="note-preview" data-note-preview="'+esc(w.id)+'">'+esc(annotation(w.id).note)+'</div></td></tr><tr class="annotation-row" hidden><td colspan="3">'+'<div class="note-editor"><label>개인 주석</label><textarea class="note-input" aria-label="'+esc(w.word)+' 개인 주석" placeholder="나만의 뜻, 용례 또는 기억법을 기록하세요…" maxlength="4000" rows="3">'+esc(annotation(w.id).note)+'</textarea><div class="note-status">기기에 자동 저장</div></div></td></tr>').join('')+'</tbody></table>').join('')+'</div>'}
+function table(words){const groups=[...new Set(words.map(w=>w.group))];return '<div class="panel study">'+groups.map(g=>'<div class="group-title">'+esc(g)+'</div><table><thead><tr><th style="width:25%">단어</th><th style="width:34%">대표 표현</th><th>뜻 · 뉘앙스</th></tr></thead><tbody>'+words.filter(w=>w.group===g).map(w=>'<tr data-annotation-id="'+esc(w.id)+'"><td class="word">'+marked(w,w.word)+'</td><td class="phrase">'+marked(w,w.phrase)+'</td><td class="mean">'+esc(w.meaning)+'<div class="note-preview" data-note-preview="'+esc(w.id)+'">'+esc(annotation(w.id).note)+'</div></td></tr><tr class="annotation-row" hidden><td colspan="3">'+'<div class="note-editor"><label>개인 주석</label><textarea class="note-input" aria-label="'+esc(w.word)+' 개인 주석" placeholder="나만의 뜻, 용례 또는 기억법을 기록하세요…" maxlength="4000" rows="3">'+esc(annotation(w.id).note)+'</textarea><div class="note-footer"><div class="note-status">기기에 자동 저장</div><button type="button" class="ghost close-note">닫기</button></div></div></td></tr>').join('')+'</tbody></table>').join('')+'</div><div class="selection-toolbar" role="toolbar" aria-label="선택한 단어에 표시 또는 주석" hidden></div>'}
 
 function studyView(words){
  const cards=state.view==='cards';
@@ -101,6 +149,7 @@ function bindStudyView(words){
   state.view=mode;save();
   $('#viewCards').setAttribute('aria-pressed',String(mode==='cards'));
   $('#viewTable').setAttribute('aria-pressed',String(mode==='table'));
+  if(tableSelectionCleanup){tableSelectionCleanup();tableSelectionCleanup=null}
   view.innerHTML=mode==='cards'?cardPanel(words):table(words);
   if(mode==='cards')bindCards(words);else bindTableAnnotations(view);
  }
