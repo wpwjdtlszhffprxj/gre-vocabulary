@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="100" fill="#863d4d"/><text x="256" y="335" font-family="Georgia,serif" font-size="270" text-anchor="middle" fill="#fffdfb">G</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#b85e73"/><stop offset="1" stop-color="#68213e"/></linearGradient></defs>
+<path fill="url(#bg)" d="M0 0H512V512H0Z"/>
+<path fill="#5f203a" d="M82 194Q166 177 256 220Q346 177 430 194V387Q340 371 256 413Q172 371 82 387Z"/>
+<path fill="#edabaf" d="M78 175Q172 167 256 208Q340 167 434 175V368Q340 355 256 396Q172 355 78 368Z"/>
+<path fill="#fff4df" d="M95 150Q177 145 249 195V372Q173 327 95 345Z"/>
+<path fill="#ffdfc9" d="M417 150Q335 145 263 195V372Q339 327 417 345Z"/>
+<path fill="#fff6e5" d="M263 195Q322 135 397 130V314Q327 319 263 372Z"/>
+<path fill="#af455d" d="M331 151Q349 142 370 137V240L350 228L331 251Z"/>
+<path fill="#8b3651" d="M191 214L197 214L227 301L236 305V311L196 302V296L204 296L198 277L165 270L159 285L169 290V296L137 290V284L146 282ZM169 261L195 267L183 229Z" fill-rule="evenodd" transform="translate(-15 -6)"/>
+<path fill="#ffdaa0" d="M254 57Q259 99 299 105Q259 111 254 154Q248 111 209 105Q248 99 254 57ZM176 88Q178 107 196 110Q178 113 176 132Q173 113 156 110Q173 107 176 88ZM322 60Q324 74 337 76Q324 78 322 92Q320 78 307 76Q320 74 322 60Z"/></svg>
